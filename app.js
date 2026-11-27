@@ -13,13 +13,14 @@ form.addEventListener('submit',async event=>{
   event.preventDefault();
   const target=normalize(destination.value);
   if(!target){status.textContent='Enter a valid website address.';return}
-  const tab=window.open('https://www.4everproxy.com/proxy','_blank','noopener');
+  const tab=window.open('https://www.4everproxy.com/proxy','_blank');
   if(!tab){status.textContent='Safari blocked the new tab. Allow pop-ups for this site and try again.';return}
+  try{tab.opener=null}catch{}
   try{
     await navigator.clipboard.writeText(target);
     status.textContent=server.value==='auto'
       ?'Destination copied. 4everproxy will choose its closest web-proxy server. Paste the address into its URL field and press GO.'
-      :'Destination copied. In 4everproxy, choose '+server.options[server.selectedIndex].text+' in the WebServer selector, paste the address and press GO.';
+      :'Destination copied. In 4everproxy, choose '+server.options[server.selectedIndex].text+' in its WebServer selector, paste the address and press GO.';
   }catch{
     status.textContent='Provider opened. Copy this address and paste it into the provider URL field: '+target;
   }
