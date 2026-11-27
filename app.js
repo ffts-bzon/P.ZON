@@ -53,7 +53,7 @@ function autoSelect(){
   state.fastestProvider=provider.id;
   render();
   launch(provider);
-  notify('Selected '+provider.name+' based on the available location information — not a live speed or availability test. Choose the matching server on the provider page, then paste your destination.');
+  if(!provider.directPost)notify('Selected '+provider.name+'. This provider does not expose a verified one-step handoff, so you will need to enter the destination on its page.');
 }
 grid.addEventListener('click',e=>{const chip=e.target.closest('[data-location]');if(chip){state.selected[chip.dataset.provider]=chip.dataset.location;render();return;}const d=e.target.closest('[data-details]');if(d){const p=PROVIDERS.find(x=>x.id===d.dataset.details);alert(p.name+'\n\n'+p.note+'\n\nLocation source: '+p.source+'\n\nP.ZON does not test live availability or speed. Confirm the selected server on the provider website.');return;}const a=e.target.closest('[data-launch]');if(a){e.preventDefault();launch(PROVIDERS.find(p=>p.id===a.dataset.launch));}});
 $('#launchForm').addEventListener('submit',e=>{e.preventDefault();state.target=$('#targetInput').value;const list=visible();if(!list.length){notify('No provider matches this location.');return;}launch(list.find(p=>p.directPost)||list.find(p=>p.id===state.fastestProvider)||list.find(p=>p.tier==='verified')||list[0]);});
