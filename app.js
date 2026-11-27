@@ -46,7 +46,7 @@ function chooseProvider(list){
 }
 function autoSelect(){
   state.target=$('#targetInput').value;
-  if(!normalizedTarget(state.target)){notify('Enter a valid website address or search term first.');return;}
+  if(!normalizedTarget(state.target)){notify('Enter a destination URL or search term first.');return;}
   const list=visible();
   const provider=chooseProvider(list);
   if(!provider){notify('No provider matches these filters. Choose another location.');return;}
