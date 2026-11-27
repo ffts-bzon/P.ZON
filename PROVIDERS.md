@@ -17,7 +17,7 @@ The page explicitly offers Germany, Netherlands, and Finland.
 
 ## Limited / changing location evidence
 - ProxySite: US and EU server groups; country-level mapping is not established here.
-- Proxyium: independent reports list Poland, France, Germany, United States, and Singapore; verify the current selector on the provider page.
+- Proxyium: its current homepage lists Poland/France (Fast), United States (Slow), and Singapore (Slow). Germany is not listed as a selectable exit location.
 - CroxyProxy: included as an automatic-location fallback; no free-tier country selector is claimed.
 - KProxy: included as a fallback; country-level server mapping is not claimed.
 
