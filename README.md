@@ -1,18 +1,28 @@
 # P.ZON
 
-A privacy-first smart web-proxy directory and router.
+P.ZON is a privacy-conscious smart directory for public web proxy websites. It helps users filter providers by region and country, check basic provider-site reachability, and hand off browsing to the provider's own website.
 
-## Project direction
+## Current build
+- Country and region filters.
+- Provider catalogue with explicit confidence labels.
+- Separates 4everproxy Web Proxy locations from additional IP-location options.
+- Includes hide.me's three published free web-proxy locations.
+- Includes limited-data fallback providers without inventing country coverage.
+- Lightweight provider homepage reachability check.
+- Auto-selects the fastest provider homepage among those that respond.
+- Opens the provider in a new tab and copies the destination URL when clipboard permission is available.
+- No account, backend, analytics, cookies, localStorage, or persistent browsing-history database.
+- Clear-session control resets all in-memory state.
 
-P.ZON discovers third-party web proxy services, maps their supported locations, checks availability and response speed, and helps users choose a working provider. P.ZON does not operate its own proxy network.
+## Important limitations
+P.ZON does not proxy traffic itself. Third-party provider pages may block embedding or direct URL prefill, so the app opens the provider and asks the user to paste the copied destination URL and confirm the country in the provider's own selector. P.ZON cannot guarantee that the provider actually assigns the selected exit country.
 
-## Privacy principles
+The speed check only measures an image request to the provider homepage. It is not a proxy throughput test, exit-IP verification, target-site compatibility test, or media playback test.
 
-- Do not create a browsing-history database.
-- Keep navigation state temporary and clear it when a tab/session closes.
-- Clearly disclose that third-party proxy providers may log traffic and may expose the visitor's IP or other metadata.
-- Never claim anonymity or guaranteed privacy without verification.
+Public web proxies are not equivalent to a full-device VPN. They may log activity, inject ads, expose metadata, or fail on logins, streaming, WebRTC, and complex sites. Do not use them for sensitive accounts.
+
+## Deploy
+This is a static site. Publish the repository root with GitHub Pages (Settings, Pages, Deploy from a branch, smart-proxy-engine, root). No build step or server is required.
 
 ## Development
-
-The smart proxy engine is developed on the `smart-proxy-engine` branch. `main` remains the clean baseline.
+Work on smart-proxy-engine. Keep main as the clean baseline.
